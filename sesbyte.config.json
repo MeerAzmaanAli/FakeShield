@@ -1,0 +1,23 @@
+{
+  "id": "fakeshield",
+  "name": "FakeShield",
+  "category": "Utilities",
+  "summary": "AI-powered fake social media account detection with agency reporting and blockchain audit logs.",
+  "description": "FakeShield evaluates social media profile metadata across platforms using machine learning to produce a 0–100 authenticity score and verdict. Users can submit formal reports for suspicious accounts, while authorized agencies review cases and log escalated or resolved verdicts onto an immutable Ethereum smart contract.",
+  "status": "stable",
+  "platforms": ["web"],
+  "tags": ["React", "Express", "MongoDB", "Flask", "Solidity"],
+  "icon": {
+    "glyph": "analytics",
+    "tone": "red"
+  },
+  "links": {
+    "launch": "https://fake-shield.vercel.app/",
+    "download": "",
+    "github": "https://github.com/MeerAzmaanAli/FakeShield",
+    "docs": ""
+  },
+  "showSource": true,
+  "featured": true,
+  "order": 1
+}

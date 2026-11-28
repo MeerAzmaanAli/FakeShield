@@ -1,342 +1,96 @@
-# FakeCheck
-## Project Structure, Metadata & Functional Requirements
+# FakeShield
 
+> **AI-powered fake social media account detection, reporting, and immutable blockchain audit platform.**
 
-### System Architecture Overview
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-fake--shield.vercel.app-00C853?style=for-the-badge&logo=vercel&logoColor=white)](https://fake-shield.vercel.app/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-Express%205-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Python](https://img.shields.io/badge/Python-Flask%20%7C%20ML-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://flask.palletsprojects.com/)
+[![Solidity](https://img.shields.io/badge/Blockchain-Hardhat%20%7C%20Solidity-363636?style=for-the-badge&logo=solidity&logoColor=white)](https://hardhat.org/)
 
-```
-┌──────────────────┐     ┌──────────────────┐     ┌─────────────────┐
-│   User Dashboard │     │ Agency Dashboard │     │   AI Service    │
-│   (React)        │     │ (React)          │     │   (Python/Flask)│
-└────────┬─────────┘     └────────┬─────────┘     └────────┬────────┘
-         │                        │                        │
-         └──────────┬─────────────┘                        │
-                    │                                      │
-         ┌──────────▼─────────────┐                        │
-         │   Express.js Backend   │◄───────────────────────┘
-         │   (Node.js REST API)   │
-         └──────────┬─────────────┘
-                    │
-         ┌──────────▼─────────────┐
-         │      MongoDB           │
-         └──────────┬─────────────┘
-                    │
-         ┌──────────▼─────────────┐
-         │  Blockchain Layer      │
-         │  (Ethereum/Hardhat)    │
-         └────────────────────────┘
-```
+**Live Application:** [https://fake-shield.vercel.app/](https://fake-shield.vercel.app/)
 
 ---
 
-### Complete Project Structure
+## About the Project
 
-```
-fake-account-detection/
-│
-├── client/                          # React Frontend
-│   ├── public/
-│   │   └── index.html
-│   ├── src/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   │   ├── common/
-│   │   │   │   ├── Navbar.jsx
-│   │   │   │   ├── Sidebar.jsx
-│   │   │   │   ├── Loader.jsx
-│   │   │   │   ├── FakeScoreBadge.jsx
-│   │   │   │   └── ProtectedRoute.jsx
-│   │   │   ├── user/
-│   │   │   │   ├── ProfileAnalyzer.jsx
-│   │   │   │   ├── ResultCard.jsx
-│   │   │   │   ├── ReportForm.jsx
-│   │   │   │   └── MyReports.jsx
-│   │   │   └── agency/
-│   │   │       ├── ReportTable.jsx
-│   │   │       ├── CaseDetail.jsx
-│   │   │       ├── StatusUpdater.jsx
-│   │   │       └── BlockchainLog.jsx
-│   │   ├── pages/
-│   │   │   ├── LandingPage.jsx
-│   │   │   ├── Login.jsx
-│   │   │   ├── Register.jsx
-│   │   │   ├── user/
-│   │   │   │   ├── UserDashboard.jsx
-│   │   │   │   ├── AnalyzePage.jsx
-│   │   │   │   └── ReportHistoryPage.jsx
-│   │   │   └── agency/
-│   │   │       ├── AgencyDashboard.jsx
-│   │   │       ├── AllReportsPage.jsx
-│   │   │       ├── CaseDetailPage.jsx
-│   │   │       └── BlockchainAuditPage.jsx
-│   │   ├── context/
-│   │   │   ├── AuthContext.jsx
-│   │   │   └── ReportContext.jsx
-│   │   ├── hooks/
-│   │   │   ├── useAuth.js
-│   │   │   └── useBlockchain.js
-│   │   ├── services/
-│   │   │   ├── api.js                # Axios base config
-│   │   │   ├── authService.js
-│   │   │   ├── reportService.js
-│   │   │   └── blockchainService.js
-│   │   ├── utils/
-│   │   │   └── helpers.js
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── .env
-│   └── package.json
-│
-├── server/                          # Node.js + Express Backend
-│   ├── config/
-│   │   ├── db.js                    # MongoDB connection
-│   │   └── blockchain.js            # Web3/ethers.js config
-│   ├── controllers/
-│   │   ├── authController.js
-│   │   ├── reportController.js
-│   │   ├── analysisController.js
-│   │   └── agencyController.js
-│   ├── middleware/
-│   │   ├── authMiddleware.js        # JWT verify
-│   │   ├── roleMiddleware.js        # user vs agency
-│   │   └── errorMiddleware.js
-│   ├── models/
-│   │   ├── User.js
-│   │   ├── Report.js
-│   │   └── AuditLog.js
-│   ├── routes/
-│   │   ├── authRoutes.js
-│   │   ├── reportRoutes.js
-│   │   ├── analysisRoutes.js
-│   │   └── agencyRoutes.js
-│   ├── services/
-│   │   ├── aiService.js             # Calls Python AI API
-│   │   └── blockchainService.js     # Writes to smart contract
-│   ├── utils/
-│   │   └── generateToken.js
-│   ├── .env
-│   ├── server.js
-│   └── package.json
-│
-├── ai-service/                      # Python Flask AI Microservice
-│   ├── model/
-│   │   ├── train_model.py           # Training script
-│   │   ├── fake_detector.pkl        # Saved trained model
-│   │   └── scaler.pkl               # Feature scaler
-│   ├── data/
-│   │   └── dataset.csv              # Kaggle dataset
-│   ├── app.py                       # Flask API entry point
-│   ├── predictor.py                 # Prediction logic
-│   ├── feature_extractor.py         # Feature engineering
-│   ├── requirements.txt
-│   └── .env
-│
-└── blockchain/                      # Smart Contract (Hardhat)
-    ├── contracts/
-    │   └── FakeAccountRegistry.sol  # Main smart contract
-    ├── scripts/
-    │   ├── deploy.js
-    │   └── interact.js
-    ├── test/
-    │   └── registry.test.js
-    ├── hardhat.config.js
-    └── package.json
-```
+**FakeShield** helps users and moderation agencies identify fraudulent social media profiles, impersonators, and bot networks. Users can submit profile metadata across platforms (Instagram, Facebook, Twitter/X, and others) to receive an instant machine-learning authenticity score and verdict, formally report suspicious accounts, and track case resolution.
+
+Authorized agency officers use a dedicated dashboard to review incoming reports, update investigation statuses, and record escalated or resolved verdicts onto an Ethereum smart contract (`FakeAccountRegistry`) for a tamper-proof audit trail.
 
 ---
 
-### File Metadata
+## Key Features
 
-#### Frontend Files
-
-| File | Purpose | Key Dependencies |
-|---|---|---|
-| `UserDashboard.jsx` | Main landing after user login, shows stats + quick analyze | React, Chart.js |
-| `AnalyzePage.jsx` | Form to input profile data → calls AI → shows result | Axios, FakeScoreBadge |
-| `ProfileAnalyzer.jsx` | Reusable component, renders input fields for profile features | React Hook Form |
-| `ResultCard.jsx` | Shows AI result: score, verdict, feature breakdown | recharts |
-| `ReportForm.jsx` | After detection, user fills this to officially report | Axios |
-| `AgencyDashboard.jsx` | Agency overview: pending, resolved, escalated reports | Chart.js |
-| `AllReportsPage.jsx` | Table of all submitted reports with filters/search | React Table |
-| `CaseDetailPage.jsx` | Deep view of one report + status update + blockchain log | ethers.js |
-| `BlockchainAuditPage.jsx` | Read-only view of all blockchain-logged actions | ethers.js |
-| `blockchainService.js` | Frontend interface to read from smart contract | ethers.js |
-| `api.js` | Axios instance with base URL + auth token interceptor | Axios |
-
-#### Backend Files
-
-| File | Purpose | Key Dependencies |
-|---|---|---|
-| `server.js` | Express app init, middleware, route mounting | express, cors, dotenv |
-| `authController.js` | Register, login, get profile | bcryptjs, jsonwebtoken |
-| `reportController.js` | Create, get, update reports | mongoose |
-| `analysisController.js` | Receives profile data → forwards to Python → returns result | axios |
-| `agencyController.js` | Agency-only: update status, escalate, close cases | mongoose |
-| `authMiddleware.js` | Verifies JWT token on protected routes | jsonwebtoken |
-| `roleMiddleware.js` | Checks if user role is `agency` for agency routes | — |
-| `User.js` | Mongoose schema: name, email, password, role | mongoose |
-| `Report.js` | Mongoose schema: profileData, aiScore, status, blockchain hash | mongoose |
-| `blockchainService.js` | Calls smart contract to log report after agency action | ethers.js |
-| `aiService.js` | HTTP call to Python Flask `/predict` endpoint | axios |
-
-#### AI Service Files
-
-| File | Purpose |
-|---|---|
-| `app.py` | Flask server, exposes `/predict` POST endpoint |
-| `feature_extractor.py` | Converts raw profile input into ML features |
-| `predictor.py` | Loads model, runs prediction, returns score + label |
-| `train_model.py` | One-time script to train Random Forest on dataset |
-| `fake_detector.pkl` | Saved trained model (sklearn) |
-
-#### Blockchain Files
-
-| File | Purpose |
-|---|---|
-| `FakeAccountRegistry.sol` | Stores: reportId, profileURL, verdict, timestamp, agencyOfficerId |
-| `deploy.js` | Deploys contract to local Hardhat / testnet |
-| `hardhat.config.js` | Network config (localhost or Sepolia testnet) |
+- **AI-Powered Profile Analysis:** Evaluates profile metadata, activity ratios, and platform-specific signals via a Python/Flask ML service (`scikit-learn` & `LightGBM`) to output a `0–100` fake probability score, confidence, and verdict.
+- **Role-Based Dashboards:**
+  - **User Dashboard:** Analyze profiles, view breakdown cards, submit formal reports, and track report history and status.
+  - **Agency Dashboard:** Filter and review all user-submitted reports, inspect AI results, and update case statuses (`pending`, `under_review`, `escalated`, `resolved`, `rejected`).
+- **Immutable Blockchain Audit Trail:** Agency actions are logged to the `FakeAccountRegistry` Solidity smart contract via `ethers.js`, providing verifiable, append-only on-chain records.
+- **Multi-Platform Support:** Supports profile analysis for Instagram, Facebook, Twitter/X, and general social profiles.
 
 ---
 
-### MongoDB Schemas
+## Tech Stack
 
-**User**
-```
-{
-  name: String,
-  email: String (unique),
-  password: String (hashed),
-  role: enum['user', 'agency'],  ← THIS controls which dashboard
-  createdAt: Date
-}
-```
-
-**Report**
-```
-{
-  submittedBy: ObjectId → User,
-  platform: enum['instagram', 'facebook', 'twitter', 'other'],
-  profileURL: String,
-  profileData: {
-    followerCount: Number,
-    followingCount: Number,
-    postCount: Number,
-    accountAgeDays: Number,
-    hasProfilePic: Boolean,
-    bioLength: Number,
-    isVerified: Boolean
-  },
-  aiScore: Number,              ← 0 to 100 (fake probability)
-  aiVerdict: enum['real','suspicious','fake'],
-  status: enum['pending', 'under_review', 'escalated', 'resolved', 'rejected'],
-  assignedOfficer: ObjectId → User,
-  blockchainTxHash: String,     ← filled after agency action
-  createdAt: Date,
-  updatedAt: Date
-}
-```
-
-**AuditLog**
-```
-{
-  reportId: ObjectId → Report,
-  action: String,
-  performedBy: ObjectId → User,
-  blockchainTxHash: String,
-  timestamp: Date
-}
-```
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend (`client/`)** | React 19, Vite, React Router, React Hook Form, Recharts, Axios, Lucide React |
+| **Backend (`server/`)** | Node.js, Express 5, MongoDB (Mongoose), JWT Authentication, `ethers.js` |
+| **AI Service (`ai-service/`)** | Python, Flask, `scikit-learn`, `LightGBM`, `pandas`, `numpy`, `joblib` |
+| **Blockchain (`blockchain/`)** | Solidity, Hardhat |
 
 ---
 
-### Smart Contract — What Gets Logged
+## High-Level Architecture
 
-```solidity
-// FakeAccountRegistry.sol (simplified)
+FakeShield is organized into four decoupled services:
 
-struct FakeAccountReport {
-    uint256 reportId;
-    string profileURL;
-    string platform;
-    string verdict;        // "fake", "suspicious"
-    address officerWallet; // agency officer who actioned it
-    uint256 timestamp;
-}
+1. **Client (`client/`)** — React + Vite SPA serving both the User and Agency dashboards.
+2. **Backend API (`server/`)** — Express REST API handling JWT authentication, MongoDB persistence, AI service orchestration, and smart-contract logging.
+3. **AI Microservice (`ai-service/`)** — Flask API (`/predict`, `/health`, `/models`) running feature extraction and trained ML classifiers.
+4. **Blockchain (`blockchain/`)** — Hardhat project containing `FakeAccountRegistry.sol` for immutable on-chain verdict logging.
 
-// Every agency action (escalate/resolve) triggers logReport()
-// This creates an IMMUTABLE on-chain record
+---
+
+## Getting Started (Local Development)
+
+### Prerequisites
+- Node.js (v18+)
+- Python (3.10+)
+- MongoDB instance (local or Atlas)
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/MeerAzmaanAli/FakeShield.git
+cd FakeShield
 ```
 
----
-
-### Functional Requirements
-
-#### User Dashboard — FR List
-
-| FR ID | Requirement |
-|---|---|
-| FR-U01 | User can register and login with email/password |
-| FR-U02 | User can input public profile data manually (URL + features) |
-| FR-U03 | System calls AI and returns fake score (0–100) + verdict |
-| FR-U04 | User can submit a formal report for a flagged profile |
-| FR-U05 | User can view history of all their submitted reports |
-| FR-U06 | User can see current status of each report (pending/resolved etc.) |
-| FR-U07 | User cannot access agency routes or data |
-
-#### Agency Dashboard — FR List
-
-| FR ID | Requirement |
-|---|---|
-| FR-A01 | Agency officer logs in with agency-role credentials |
-| FR-A02 | Officer sees all submitted reports with filters (platform, status, date) |
-| FR-A03 | Officer can open a report and view full profile data + AI result |
-| FR-A04 | Officer can update status: pending → under review → escalated → resolved |
-| FR-A05 | On escalation or resolution, system **auto-logs the action to blockchain** |
-| FR-A06 | Officer can view the blockchain transaction hash for any actioned report |
-| FR-A07 | Blockchain Audit Page shows all on-chain logs (read-only, tamper-proof) |
-| FR-A08 | Officer cannot modify blockchain entries — only append |
-
-#### AI Service — FR List
-
-| FR ID | Requirement |
-|---|---|
-| FR-AI01 | Accept profile features via POST `/predict` |
-| FR-AI02 | Return fake probability score (0.0–1.0) + label |
-| FR-AI03 | Model trained on real Kaggle fake account dataset |
-| FR-AI04 | Minimum model accuracy: 85% |
-| FR-AI05 | Feature importance breakdown returned with result |
-
----
-
-### API Endpoints (Express)
-
-```
-AUTH
-POST   /api/auth/register
-POST   /api/auth/login
-GET    /api/auth/profile        (protected)
-
-ANALYSIS
-POST   /api/analysis/predict    (user) → calls Python
-
-REPORTS
-POST   /api/reports             (user) → create report
-GET    /api/reports/my          (user) → own reports
-GET    /api/reports             (agency) → all reports
-GET    /api/reports/:id         (agency) → single report
-PUT    /api/reports/:id/status  (agency) → update + trigger blockchain
-
-AUDIT
-GET    /api/audit               (agency) → all audit logs
+### 2. Start the AI Service
+```bash
+cd ai-service
+pip install -r requirements.txt
+python app.py
 ```
 
----
+### 3. Start the Backend Server
+```bash
+cd server
+npm install
+npm run dev
+```
 
-### Suggested Kaggle Dataset
+### 4. Start the Frontend Client
+```bash
+cd client
+npm install
+npm run dev
+```
 
-**"Instagram Fake Spammer Genuine Accounts"** — has real vs fake labeled profiles with follower/following/post counts. Perfect for training your Random Forest model.
-
----
-
-Want me to now scaffold the actual code — starting with the backend models + routes, or the React dashboard UI?
+### 5. (Optional) Local Blockchain Node
+```bash
+cd blockchain
+npm install
+npx hardhat node
+```
