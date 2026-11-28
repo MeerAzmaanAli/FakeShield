@@ -18,6 +18,6 @@
     "docs": ""
   },
   "showSource": true,
-  "featured": true,
+  "featured": false,
   "order": 1
 }
